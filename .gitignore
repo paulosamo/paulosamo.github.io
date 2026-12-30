@@ -1,0 +1,5 @@
+site-src/node_modules
+site-src/dist
+site-src/dist-ssr
+*.local
+.DS_Store
