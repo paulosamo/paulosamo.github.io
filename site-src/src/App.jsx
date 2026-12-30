@@ -99,6 +99,17 @@ function Icon({ name }) {
   return null
 }
 
+const photoAlt = 'Paul Nyariki (Paul Osamo)'
+
+function Photo({ jpg, webp, alt = photoAlt, width, height, className }) {
+  return (
+    <picture className={className}>
+      <source srcSet={webp} type="image/webp" />
+      <img src={jpg} alt={alt} width={width} height={height} />
+    </picture>
+  )
+}
+
 function SocialRow({ className = 'socials' }) {
   return (
     <div className={className}>
@@ -287,7 +298,14 @@ export default function App() {
         <header className="nav">
           <div className="nav-inner">
             <a className="brand" href="#home">
-              <span className="mark">PO</span>
+              <span className="mark">
+                <Photo
+                  jpg="/images/paul-osamo-headshot.jpg"
+                  webp="/images/paul-osamo-headshot.webp"
+                  width={42}
+                  height={42}
+                />
+              </span>
               <span>
                 Paul Osamo
                 <small>Android & web · Kenya</small>
@@ -337,16 +355,28 @@ export default function App() {
         <main id="main">
           <section className="hero wrap" id="home">
             <div>
-              <div className="kicker">
-                <i className="pulse" />
-                {profile.location}
+              <div className="hero-intro">
+                <figure className="hero-photo">
+                  <Photo
+                    jpg="/images/paul-osamo-headshot.jpg"
+                    webp="/images/paul-osamo-headshot.webp"
+                    width={800}
+                    height={800}
+                  />
+                </figure>
+                <div>
+                  <div className="kicker">
+                    <i className="pulse" />
+                    {profile.location}
+                  </div>
+                  <h1>
+                    Paul <span>Nyariki</span>
+                  </h1>
+                  <p className="aka">also known as Paul Osamo</p>
+                  <div className="role-line">{profile.roles[roleIndex]}</div>
+                  <p className="lede">{profile.headline}</p>
+                </div>
               </div>
-              <h1>
-                Paul <span>Nyariki</span>
-              </h1>
-              <p className="aka">also known as Paul Osamo</p>
-              <div className="role-line">{profile.roles[roleIndex]}</div>
-              <p className="lede">{profile.headline}</p>
               <div className="hero-actions">
                 <a className="btn primary" href="#work">
                   See the work
@@ -433,6 +463,14 @@ export default function App() {
             </div>
             <div className="about-grid">
               <div className="about-panel">
+                <figure className="about-photo">
+                  <Photo
+                    jpg="/images/paul-osamo-portrait.jpg"
+                    webp="/images/paul-osamo-portrait.webp"
+                    width={800}
+                    height={1000}
+                  />
+                </figure>
                 <div className="flag" aria-hidden="true" />
                 <h3>Paul Nyariki, known online as Paul Osamo</h3>
                 <p className="lede about-lede">

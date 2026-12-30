@@ -150,6 +150,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   place-items: center;
   color: #111;
   font-weight: 800;
+  overflow: hidden;
+  padding: 2px;
+}
+.mark picture, .mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
 }
 .brand { white-space: nowrap; }
 .brand small {
@@ -193,6 +202,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
 }
 .hero > *, .hero-card, .studio, .mosaic, .tile { min-width: 0; max-width: 100%; }
+.hero-intro {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+.hero-photo, .about-photo {
+  margin: 0;
+  padding: 4px;
+  border-radius: 32px;
+  background: linear-gradient(145deg, var(--c-magenta), var(--c-violet), var(--c-cyan));
+  box-shadow: var(--shadow);
+}
+.hero-photo img, .about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  object-fit: cover;
+}
+.hero-photo img { aspect-ratio: 1; }
+.about-photo {
+  margin-bottom: 18px;
+  max-width: 280px;
+}
+.about-photo img { aspect-ratio: 4 / 5; }
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -646,6 +681,8 @@ section { padding: 64px 0; }
   .brand small { letter-spacing: 0.06em; }
   #contact { padding-bottom: 140px; }
   .hero h1 { font-size: clamp(40px, 12vw, 56px); }
+  .hero-intro { grid-template-columns: 1fr; justify-items: start; }
+  .hero-photo { width: min(220px, 70vw); }
 }
 @media print {
   .nav, .mesh, .orbs, .grain, .hero-actions, .marquee, .site-foot, .overlay, .cmd, .toast, .menu-btn, .reach, .top-btn, .print-btn, .socials, .drawer, .backdrop { display: none !important; }
