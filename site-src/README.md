@@ -2,7 +2,7 @@
 
 Vite + React source for Paul Nyariki’s (Paul Osamo) portfolio.
 
-The published GitHub Pages site is the static build at the repository root. Edit files in this folder, then rebuild and copy the output.
+The published site at https://paulosamo.vercel.app is the static build at the repository root. Edit files in this folder, then rebuild and copy the output.
 
 ## Rebuild and publish
 
@@ -19,7 +19,7 @@ cp -a site-src/dist/. .
 touch .nojekyll
 ```
 
-Then commit and push `main`. GitHub Pages serves this repository from the `main` branch root.
+Then commit and push `main`. Vercel serves the repository root from `main`.
 
 ## Local preview
 
