@@ -75,7 +75,7 @@ function personGraph() {
       worksFor: { '@id': `${siteUrl}/#paulosa` },
       sameAs: [
         'https://x.com/osamo_paul',
-        'https://www.linkedin.com/in/paul-nyariki-44a94a25b',
+        'https://www.linkedin.com/in/paulnyariki',
         'https://github.com/paulosamo',
         'https://www.instagram.com/paul.osamo',
         'https://v0-paulosatech.vercel.app/',

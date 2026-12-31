@@ -148,7 +148,7 @@ Canonical URL and the Search Console token live in `site-src/seo.config.js`. Aft
   <a href="https://x.com/osamo_paul">
     <img src="https://img.shields.io/badge/X-@osamo__paul-111111?style=for-the-badge&logo=x&logoColor=white" alt="X, @osamo_paul">
   </a>
-  <a href="https://www.linkedin.com/in/paul-nyariki-44a94a25b">
+  <a href="https://www.linkedin.com/in/paulnyariki">
     <img src="https://img.shields.io/badge/LinkedIn-Paul%20Nyariki-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn, Paul Nyariki">
   </a>
 </p>

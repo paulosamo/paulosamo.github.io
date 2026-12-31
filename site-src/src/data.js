@@ -15,7 +15,7 @@ export const profile = {
 
 export const links = {
   x: 'https://x.com/osamo_paul',
-  linkedin: 'https://www.linkedin.com/in/paul-nyariki-44a94a25b',
+  linkedin: 'https://www.linkedin.com/in/paulnyariki',
   github: 'https://github.com/paulosamo',
   instagram: 'https://www.instagram.com/paul.osamo',
   company: 'https://v0-paulosatech.vercel.app/',
