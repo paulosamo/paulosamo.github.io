@@ -11,6 +11,9 @@ import {
   skills,
   socials,
 } from './data.js'
+import { BlogCards, BlogIndex, BlogPost } from './Blog.jsx'
+import { posts, getPost } from './posts.js'
+import { blogSlugFromPath, isBlogPath } from './route.js'
 import './App.css'
 
 const themes = ['default', 'sunrise', 'forest', 'light']
@@ -128,7 +131,7 @@ function SocialRow({ className = 'socials' }) {
   )
 }
 
-export default function App() {
+export default function App({ path = '/' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [theme, setTheme] = useState(readTheme)
   const [roleIndex, setRoleIndex] = useState(0)
@@ -170,12 +173,12 @@ export default function App() {
 
   useEffect(() => {
     const id = window.location.hash.replace('#', '')
-    if (!id || id.startsWith('project/')) return undefined
+    if (!id || id.startsWith('project/') || isBlogPath(path)) return undefined
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView()
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [])
+  }, [path])
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 500)
@@ -235,6 +238,7 @@ export default function App() {
     { label: 'Instagram', href: links.instagram, external: true },
     { label: 'LinkedIn', href: links.linkedin, external: true },
     { label: 'X', href: links.x, external: true },
+    { label: 'Blog', href: '/blog/' },
     { label: 'GitHub', href: links.github, external: true },
   ].filter((item) => item.label.toLowerCase().includes(cmdQuery.trim().toLowerCase()))
 
@@ -283,6 +287,92 @@ export default function App() {
     }
   }
 
+  const blogSlug = blogSlugFromPath(path)
+  const onBlog = isBlogPath(path)
+
+  if (onBlog) {
+    const post = blogSlug ? getPost(blogSlug) : null
+    return (
+      <>
+        <div className="mesh" aria-hidden="true" />
+        <div className="orbs" aria-hidden="true">
+          <i className="orb a" />
+          <i className="orb b" />
+          <i className="orb c" />
+        </div>
+        <div className="grain" aria-hidden="true" />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <div className="site">
+          <header className="nav">
+            <div className="nav-inner">
+              <a className="brand" href="/">
+                <span className="mark">
+                  <Photo
+                    jpg="/images/paul-osamo-headshot.jpg"
+                    webp="/images/paul-osamo-headshot.webp"
+                    width={42}
+                    height={42}
+                  />
+                </span>
+                <span>
+                  Paul Osamo
+                  <small>Android & web · Kenya</small>
+                </span>
+              </a>
+              <nav className="nav-links" aria-label="Primary">
+                {navItems.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+                <a className="nav-cta" href="/#contact">
+                  Hire me
+                </a>
+              </nav>
+              <button className="icon-btn" type="button" onClick={cycleTheme} aria-label="Cycle colour theme">
+                ◐
+              </button>
+              <button
+                className="icon-btn menu-btn"
+                type="button"
+                aria-expanded={menuOpen}
+                aria-label="Open menu"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                ☰
+              </button>
+            </div>
+          </header>
+          <div className={`backdrop ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(false)} />
+          <aside className={`drawer ${menuOpen ? 'open' : ''}`} aria-label="Mobile menu">
+            {drawerItems.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </a>
+            ))}
+            <a href={links.whatsapp} target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
+            <a href={links.email}>Email</a>
+          </aside>
+          <main id="main">{blogSlug ? <BlogPost post={post} /> : <BlogIndex />}</main>
+          <footer className="site-foot wrap">
+            <span>Paul Osamo Nyariki · Kenya</span>
+            <span>
+              <a href="/blog/">Writing</a>
+              {' · '}
+              <a href="/rss.xml">RSS</a>
+              {' · '}
+              <a href="/#contact">Contact</a>
+            </span>
+          </footer>
+        </div>
+      </>
+    )
+  }
+
   return (
     <>
       <div className="mesh" aria-hidden="true" />
@@ -300,7 +390,7 @@ export default function App() {
       <div className="site">
         <header className="nav">
           <div className="nav-inner">
-            <a className="brand" href="#home">
+            <a className="brand" href="/#home">
               <span className="mark">
                 <Photo
                   jpg="/images/paul-osamo-headshot.jpg"
@@ -584,6 +674,20 @@ export default function App() {
             {visibleProjects.length === 0 ? (
               <p className="empty">No project matches that filter. Clear search or pick another type.</p>
             ) : null}
+          </section>
+
+          <section className="wrap" id="blog">
+            <div className="sec-head">
+              <div>
+                <div className="eyebrow">Writing</div>
+                <h2>Latest notes</h2>
+                <p>Practical writing on Android, GitHub hygiene, and security for small teams in Kenya.</p>
+              </div>
+              <a className="btn ghost" href="/blog/">
+                All articles
+              </a>
+            </div>
+            <BlogCards items={posts} />
           </section>
 
           <section className="wrap" id="skills">

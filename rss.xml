@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Paul Nyariki (Paul Osamo) writing</title>
+    <link>https://paulosamo.vercel.app/blog/</link>
+    <description>Notes by Paul Nyariki, also known as Paul Osamo, on Android, web development, and practical cybersecurity.</description>
+    <language>en-ke</language>
+    <item>
+      <title>I leaked secrets in my own GitHub repos. Here’s how I cleaned them up</title>
+      <link>https://paulosamo.vercel.app/blog/leaked-secrets-github-repos/</link>
+      <guid>https://paulosamo.vercel.app/blog/leaked-secrets-github-repos/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I found committed .env files, API keys, Firebase config, and a Django SECRET_KEY in my own GitHub repos, then rotated keys and tightened the projects.</description>
+    </item>
+    <item>
+      <title>Building MedCare: an Android health app with Kotlin, Jetpack Compose and Firebase</title>
+      <link>https://paulosamo.vercel.app/blog/building-medcare-android-health-app/</link>
+      <guid>https://paulosamo.vercel.app/blog/building-medcare-android-health-app/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I structured MedCare, an Android health app, with a Compose navigation graph, Firebase Auth, Firestore, medication reminders, and Firestore security rules.</description>
+    </item>
+    <item>
+      <title>Cybersecurity basics every Kenyan small business should get right</title>
+      <link>https://paulosamo.vercel.app/blog/cybersecurity-basics-kenyan-small-business/</link>
+      <guid>https://paulosamo.vercel.app/blog/cybersecurity-basics-kenyan-small-business/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Practical security habits for Kenyan small businesses: M-Pesa and SIM-swap awareness, phishing, passwords and 2FA, backups, updates, and Wi-Fi.</description>
+    </item>
+  </channel>
+</rss>

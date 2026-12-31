@@ -207,19 +207,20 @@ export const faqs = [
 ]
 
 export const navItems = [
-  { href: '#home', label: 'Home' },
-  { href: '#work', label: 'Work' },
-  { href: '#people', label: 'Who it’s for' },
-  { href: '#skills', label: 'Skills' },
+  { href: '/#home', label: 'Home' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#people', label: 'Who it’s for' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/blog/', label: 'Blog' },
 ]
 
 export const drawerItems = [
   ...navItems,
-  { href: '#about', label: 'About' },
-  { href: '#company', label: 'PAULOSA' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#resume', label: 'Resume' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#about', label: 'About' },
+  { href: '/#company', label: 'PAULOSA' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/#resume', label: 'Resume' },
+  { href: '/#contact', label: 'Contact' },
 ]
 
 export const socials = [

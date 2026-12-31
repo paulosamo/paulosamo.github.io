@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07060c" />
+    <title>Building MedCare: an Android health app with Kotlin, Jetpack Compose and Firebase | Paul Nyariki (Paul Osamo)</title>
+    <meta name="description" content="How I structured MedCare, an Android health app, with a Compose navigation graph, Firebase Auth, Firestore, medication reminders, and Firestore security rules." />
+    <meta name="author" content="Paul Nyariki" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://paulosamo.vercel.app/blog/building-medcare-android-health-app/" />
+        <meta name="google-site-verification" content="9oTgUfY2TKSzSz8psnqZmk0WhouTXh8RqFZgCLF0l2U" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Paul Nyariki (Paul Osamo)" />
+    <meta property="og:title" content="Building MedCare: an Android health app with Kotlin, Jetpack Compose and Firebase | Paul Nyariki (Paul Osamo)" />
+    <meta property="og:description" content="How I structured MedCare, an Android health app, with a Compose navigation graph, Firebase Auth, Firestore, medication reminders, and Firestore security rules." />
+    <meta property="og:url" content="https://paulosamo.vercel.app/blog/building-medcare-android-health-app/" />
+    <meta property="og:locale" content="en_KE" />
+    <meta property="og:image" content="https://paulosamo.vercel.app/og.jpg" />
+    <meta property="og:image:alt" content="Paul Nyariki, also known as Paul Osamo" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Building MedCare: an Android health app with Kotlin, Jetpack Compose and Firebase | Paul Nyariki (Paul Osamo)" />
+    <meta name="twitter:description" content="How I structured MedCare, an Android health app, with a Compose navigation graph, Firebase Auth, Firestore, medication reminders, and Firestore security rules." />
+    <meta name="twitter:image" content="https://paulosamo.vercel.app/og.jpg" />
+    <meta name="twitter:creator" content="@osamo_paul" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://paulosamo.vercel.app/#person",
+      "name": "Paul Nyariki",
+      "alternateName": "Paul Osamo",
+      "jobTitle": "Android and Web Developer",
+      "url": "https://paulosamo.vercel.app/",
+      "image": "https://paulosamo.vercel.app/images/paul-osamo-headshot.jpg",
+      "email": "mailto:paulosamo12@gmail.com",
+      "telephone": "+254110612124",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Kenya"
+      },
+      "knowsAbout": [
+        "Android",
+        "Web development",
+        "Cybersecurity",
+        "AI"
+      ],
+      "worksFor": {
+        "@id": "https://paulosamo.vercel.app/#paulosa"
+      },
+      "sameAs": [
+        "https://x.com/osamo_paul",
+        "https://www.linkedin.com/in/paul-nyariki-44a94a25b",
+        "https://github.com/paulosamo",
+        "https://www.instagram.com/paul.osamo",
+        "https://v0-paulosatech.vercel.app/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://paulosamo.vercel.app/#paulosa",
+      "name": "PAULOSA Technologies Ltd",
+      "url": "https://v0-paulosatech.vercel.app/",
+      "founder": {
+        "@id": "https://paulosamo.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paulosamo.vercel.app/#website",
+      "name": "Paul Nyariki (Paul Osamo)",
+      "url": "https://paulosamo.vercel.app/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://paulosamo.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://paulosamo.vercel.app/blog/building-medcare-android-health-app/#article",
+      "headline": "Building MedCare: an Android health app with Kotlin, Jetpack Compose and Firebase",
+      "description": "How I structured MedCare, an Android health app, with a Compose navigation graph, Firebase Auth, Firestore, medication reminders, and Firestore security rules.",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "inLanguage": "en",
+      "url": "https://paulosamo.vercel.app/blog/building-medcare-android-health-app/",
+      "mainEntityOfPage": "https://paulosamo.vercel.app/blog/building-medcare-android-health-app/",
+      "image": "https://paulosamo.vercel.app/og.jpg",
+      "author": {
+        "@id": "https://paulosamo.vercel.app/#person"
+      },
+      "publisher": {
+        "@id": "https://paulosamo.vercel.app/#paulosa"
+      }
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-RACq89tZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BheUEDBi.css">
+  </head>
+  <body>
+    <noscript>
+      <p>Reach Paul Nyariki, also known as Paul Osamo, at <a href="mailto:paulosamo12@gmail.com">paulosamo12@gmail.com</a> or on <a href="https://wa.me/254110612124">WhatsApp</a>.</p>
+    </noscript>
+    <div id="root"><div class="mesh" aria-hidden="true"></div><div class="orbs" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div><div class="grain" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a><div class="site"><header class="nav"><div class="nav-inner"><a class="brand" href="/"><span class="mark"><picture><source srcSet="/images/paul-osamo-headshot.webp" type="image/webp"/><img src="/images/paul-osamo-headshot.jpg" alt="Paul Nyariki (Paul Osamo)" width="42" height="42"/></picture></span><span>Paul Osamo<small>Android &amp; web · Kenya</small></span></a><nav class="nav-links" aria-label="Primary"><a href="/#home">Home</a><a href="/#work">Work</a><a href="/#people">Who it’s for</a><a href="/#skills">Skills</a><a href="/blog/">Blog</a><a class="nav-cta" href="/#contact">Hire me</a></nav><button class="icon-btn" type="button" aria-label="Cycle colour theme">◐</button><button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-label="Open menu">☰</button></div></header><div class="backdrop "></div><aside class="drawer " aria-label="Mobile menu"><a href="/#home">Home</a><a href="/#work">Work</a><a href="/#people">Who it’s for</a><a href="/#skills">Skills</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#company">PAULOSA</a><a href="/#faq">FAQ</a><a href="/#resume">Resume</a><a href="/#contact">Contact</a><a href="https://wa.me/254110612124" target="_blank" rel="noreferrer">WhatsApp</a><a href="mailto:paulosamo12@gmail.com">Email</a></aside><main id="main"><article class="wrap blog-page blog-post"><p class="blog-kicker"><a href="/blog/">Writing</a><span>31 December 2026</span></p><h1>Building MedCare: an Android health app with Kotlin, Jetpack Compose and Firebase</h1><p class="lede">How I structured MedCare, an Android health app, with a Compose navigation graph, Firebase Auth, Firestore, medication reminders, and Firestore security rules.</p><div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Firebase</span></div><div class="blog-body"><p>MedCare is the Android project I use when I want to practise a health-shaped app instead of another brochure website. The public repository is a Kotlin app with sign-in, appointments, a health profile, medication reminders, a hospital directory, and payments. It is a learning build, not a hospital system, and I talk about it that way.</p><p>The interesting part for me was not any single screen. It was deciding how the screens connect, where identity lives, and what a signed-in person is allowed to read. A health app that looks finished but lets one user open another user’s records is not finished.</p><h2>Start with the navigation graph</h2><p>I built the interface with Jetpack Compose, so navigation is a graph of routes rather than a pile of activities. The signed-out path is short: splash or start, then sign-in or register. The signed-in path opens the home area, then branches to appointments, health profile, medication reminders, the hospital directory, and payments.</p><p>I keep route names boring and stable. A route such as reminders or hospital-directory is easier to reason about than a chain of boolean flags. When a user signs out, I send them back to the auth route and clear the back stack so the previous person’s screens are not sitting underneath.</p><p>Compose makes it tempting to pass whole objects through navigation. I prefer to pass an identifier, then load the record for the current user. That keeps the graph small and makes the security check happen where the data is loaded, not only in the UI.</p><h2>Firebase Auth is the front door</h2><p>MedCare uses Firebase Authentication for sign-in. The app listens for the current user and treats a missing user as signed out. I do not invent a second session system on top of that. If Auth says there is no user, the navigation graph should not open profile or reminder screens.</p><p>Registration and sign-in errors need plain messages. A wrong password, a weak password, and a network failure are different problems. I show the person what to try next instead of a generic failure. I also avoid logging tokens or passwords while I debug.</p><h2>Firestore holds the records that belong to one user</h2><p>Appointments, profile fields, and medication reminders fit naturally in Cloud Firestore. I group a user’s records under that user’s id so a query starts from the signed-in account. The hospital directory is different: it is reference data, so it can be readable more widely, but it still should not be writable by every client.</p><p>I keep documents small and explicit. A reminder has a medicine name, a time, and whether it is active. An appointment has a date, a place, and a status. When the shape is clear, the Compose screen can render it without guessing, and the security rules can check the same fields.</p><h2>Medication reminders need a notification, not only a list</h2><p>A reminder that only exists inside the app is easy to miss. For MedCare I schedule a local notification for the reminder time so the phone can surface it even when the person is not staring at the reminders screen. The reminder record stays the source of truth. The notification is the nudge.</p><p>Android notification permission matters here. On newer Android versions the app has to ask before it can post notifications. If the person declines, the reminder can still live in the list, but I should not pretend the phone will interrupt them. I also cancel or reschedule the notification when a reminder is edited or turned off, otherwise the old time keeps firing.</p><h2>Security rules are part of the feature</h2><p>Client checks are not enough. A modified client can skip my Compose screens and talk to Firestore directly. Firestore security rules are where I say that a signed-in user can read and write only their own profile, appointments, and reminders. A request with no auth, or with a different user id, should fail.</p><p>I write the rules to match the data layout. If reminders live under users/{userId}/reminders, the rule should require request.auth.uid to equal userId. I also validate that required fields exist and that a user cannot reassign a document to someone else. Directory data can allow reads and deny client writes if I maintain that list myself.</p><p>I test the rules with the cases that matter: owner can read, stranger cannot read, signed-out user cannot write, and a user cannot change the owner field. If a rule is hard to explain, it is usually too loose.</p><h2>What I would keep if I rebuilt it</h2><ul><li>A navigation graph that separates signed-out routes from signed-in routes.</li><li>Firebase Auth as the only source of the current user.</li><li>Firestore paths that start from the signed-in user id.</li><li>Reminder notifications that follow the saved reminder, including edits and deletes.</li><li>Security rules that enforce the same ownership the UI assumes.</li></ul><p>MedCare is still a portfolio Android app. It is useful because it forced me to connect Kotlin, Compose, Firebase, and a few security habits in one place. The repository is public if you want to read the code.</p><p class="blog-links"><span><a href="https://github.com/paulosamo/Med_Care" target="_blank" rel="noreferrer">MedCare on GitHub</a></span><span> · <a href="/#work">See the project on this site</a></span><span> · <a href="/#contact">Contact me</a></span></p></div><p class="blog-byline">Written by Paul Nyariki, also known as Paul Osamo. Android and web developer in Kenya, founder of PAULOSA Technologies Ltd.</p></article></main><footer class="site-foot wrap"><span>Paul Osamo Nyariki · Kenya</span><span><a href="/blog/">Writing</a> · <a href="/rss.xml">RSS</a> · <a href="/#contact">Contact</a></span></footer></div></div>
+  </body>
+</html>

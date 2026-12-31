@@ -116,7 +116,7 @@ npm install
 npm run build
 cd ..
 find . -maxdepth 1 -type f ! -name README.md ! -name .nojekyll ! -name .gitignore -delete
-rm -rf assets
+rm -rf assets blog
 cp -a site-src/dist/. .
 touch .nojekyll
 ```

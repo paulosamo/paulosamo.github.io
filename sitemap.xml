@@ -3,4 +3,19 @@
   <url>
     <loc>https://paulosamo.vercel.app/</loc>
   </url>
+  <url>
+    <loc>https://paulosamo.vercel.app/blog/</loc>
+  </url>
+  <url>
+    <loc>https://paulosamo.vercel.app/blog/leaked-secrets-github-repos/</loc>
+  </url>
+  <url>
+    <loc>https://paulosamo.vercel.app/blog/building-medcare-android-health-app/</loc>
+  </url>
+  <url>
+    <loc>https://paulosamo.vercel.app/blog/cybersecurity-basics-kenyan-small-business/</loc>
+  </url>
+  <url>
+    <loc>https://paulosamo.vercel.app/rss.xml</loc>
+  </url>
 </urlset>
