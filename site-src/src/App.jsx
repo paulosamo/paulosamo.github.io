@@ -226,7 +226,10 @@ export default function App() {
 
   const commands = [
     ...drawerItems.map((item) => ({ label: item.label, href: item.href })),
-    ...projects.map((project) => ({ label: project.name, action: () => setActiveProject(project) })),
+    ...projects.map((project) => ({
+      label: project.privateRepo ? `${project.name} · Private repo` : project.name,
+      action: () => setActiveProject(project),
+    })),
     { label: 'WhatsApp', href: links.whatsapp, external: true },
     { label: 'Email', href: links.email },
     { label: 'Instagram', href: links.instagram, external: true },
@@ -529,6 +532,7 @@ export default function App() {
                       <div className="eyebrow">{project.domain}</div>
                       <h3>{project.name}</h3>
                       <p>{project.summary}</p>
+                      {project.privateRepo ? <span className="private-badge">Private repo</span> : null}
                     </div>
                   </button>
                 ))}
@@ -567,7 +571,11 @@ export default function App() {
                       <button className="ask" type="button" onClick={() => setActiveProject(project)}>
                         Details
                       </button>
-                      <span>{project.live ? 'Live demo' : 'Repository'}</span>
+                      {project.privateRepo ? (
+                        <span className="private-badge">Private repo</span>
+                      ) : (
+                        <span>{project.live ? 'Live demo' : 'Repository'}</span>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -843,6 +851,7 @@ export default function App() {
               ))}
             </div>
             <div className="hero-actions">
+              {activeProject.privateRepo ? <span className="private-badge">Private repo</span> : null}
               {activeProject.repo ? (
                 <a className="btn ghost" href={activeProject.repo} target="_blank" rel="noreferrer">
                   Repository

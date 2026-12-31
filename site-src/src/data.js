@@ -128,7 +128,8 @@ export const projects = [
     summary:
       'Website for Central Adventures Kenya, with trip listings, bookings, a gallery, leadership pages, and a contact flow.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Django'],
-    repo: 'https://github.com/paulosamo/advature',
+    repo: null,
+    privateRepo: true,
     live: null,
   },
   {
@@ -180,7 +181,8 @@ export const projects = [
     summary:
       'Full-stack operations dashboard for tournaments, teams, players, fixtures, venues, scores, brackets, and reports.',
     stack: ['Next.js', 'React', 'Node.js', 'MariaDB'],
-    repo: 'https://github.com/paulosamo/to',
+    repo: null,
+    privateRepo: true,
     live: null,
   },
 ]
