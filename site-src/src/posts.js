@@ -1,5 +1,231 @@
 export const posts = [
   {
+    slug: 'django-production-security-checklist',
+    title: 'My Django production security checklist before every deploy',
+    description:
+      'The Django settings, checks and habits I go through before a project goes live: DEBUG, SECRET_KEY, ALLOWED_HOSTS, HTTPS, cookies, HSTS, the admin, dependencies and M-Pesa callbacks.',
+    date: '2027-01-01',
+    pubDate: 'Fri, 01 Jan 2027 09:00:00 +0300',
+    tags: ['Django', 'Python', 'Security', 'Webdev'],
+    body: [
+      {
+        type: 'p',
+        text: "Django is one of my main tools for web work. I've used it for projects like the Mwangaza Academy school portal and for client work such as a travel booking platform that takes M-Pesa payments. Django gives you a lot of security for free: CSRF protection, an ORM that parameterises queries, template auto-escaping and a solid password hasher. But a lot of that protection depends on how you configure the project when it goes live.",
+      },
+      {
+        type: 'p',
+        text: "The settings that make local development comfortable are often the same ones that make production unsafe. So before a Django project leaves my laptop, I run through this checklist. None of it is exotic, and that's the point: most real problems come from skipping the basics.",
+      },
+      {
+        type: 'h2',
+        text: '1. Let Django check itself first',
+      },
+      {
+        type: 'p',
+        text: 'Django ships with a deployment check. Run it against your production settings:',
+      },
+      {
+        type: 'pre',
+        text: 'python manage.py check --deploy',
+      },
+      {
+        type: 'p',
+        text: "It warns about things like `DEBUG` being on, a weak or missing `SECRET_KEY`, cookies that aren't marked secure and missing HSTS. It doesn't know everything about your setup, but it catches the common mistakes in seconds. I treat every warning as something to fix or to consciously accept with a reason.",
+      },
+      {
+        type: 'h2',
+        text: '2. DEBUG must be off',
+      },
+      {
+        type: 'p',
+        text: "With `DEBUG = True`, an error page shows your settings, file paths, installed apps and parts of your source code to whoever triggered the error. That's a gift to an attacker. In production it must be `False`.",
+      },
+      {
+        type: 'p',
+        text: 'I read it from the environment so that production is off by default:',
+      },
+      {
+        type: 'pre',
+        text: 'import os\n\nDEBUG = os.environ.get("DJANGO_DEBUG", "False") == "True"',
+      },
+      {
+        type: 'p',
+        text: 'If the variable is missing, the app runs with debug off. Failing safe matters more than convenience.',
+      },
+      {
+        type: 'h2',
+        text: '3. Keep SECRET_KEY out of the code',
+      },
+      {
+        type: 'p',
+        text: "`SECRET_KEY` signs sessions, password reset tokens and other signed data. If it leaks, someone can forge those. I've written before about cleaning up secrets I had committed to my own repos, and the Django key was one of them. Now it always comes from the environment:",
+      },
+      {
+        type: 'pre',
+        text: 'SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]',
+      },
+      {
+        type: 'p',
+        text: "Using `os.environ[...]` instead of `.get()` with a fallback means the app refuses to start without a real key, instead of quietly running with a placeholder. A `.env.example` file lists the variable names without values, and the real `.env` stays in `.gitignore`. If a key was ever committed, generate a new one; deleting the line doesn't remove it from Git history.",
+      },
+      {
+        type: 'h2',
+        text: '4. Set ALLOWED_HOSTS and CSRF_TRUSTED_ORIGINS',
+      },
+      {
+        type: 'p',
+        text: 'When `DEBUG` is off, Django only serves requests whose `Host` header matches `ALLOWED_HOSTS`. This protects against Host header attacks, such as poisoned password reset links. List your real domains, not `"*"`:',
+      },
+      {
+        type: 'pre',
+        text: 'ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")\nCSRF_TRUSTED_ORIGINS = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")',
+      },
+      {
+        type: 'p',
+        text: 'Since Django 4.0, entries in `CSRF_TRUSTED_ORIGINS` must include the scheme, for example `https://example.com`. Forgetting that is a common reason forms suddenly fail with CSRF errors after an upgrade.',
+      },
+      {
+        type: 'h2',
+        text: '5. Force HTTPS and secure cookies',
+      },
+      {
+        type: 'p',
+        text: 'Login sessions and payment details should never travel over plain HTTP. These settings push everything onto HTTPS:',
+      },
+      {
+        type: 'pre',
+        text: 'SECURE_SSL_REDIRECT = True\nSESSION_COOKIE_SECURE = True\nCSRF_COOKIE_SECURE = True',
+      },
+      {
+        type: 'p',
+        text: 'If your app sits behind a proxy or platform that terminates TLS, Django may think every request is HTTP and redirect forever. In that case you tell Django which header the proxy sets:',
+      },
+      {
+        type: 'pre',
+        text: 'SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")',
+      },
+      {
+        type: 'p',
+        text: 'Only do this if your proxy really sets that header and strips it from incoming requests. Otherwise a client could fake it.',
+      },
+      {
+        type: 'h2',
+        text: '6. Turn on HSTS, carefully',
+      },
+      {
+        type: 'p',
+        text: "HTTP Strict Transport Security tells browsers to only use HTTPS for your domain, even if someone types `http://`. I start with a short value, confirm the whole site works on HTTPS, then increase it:",
+      },
+      {
+        type: 'pre',
+        text: "SECURE_HSTS_SECONDS = 3600  # raise to 31536000 once everything works\nSECURE_HSTS_INCLUDE_SUBDOMAINS = True\nSECURE_HSTS_PRELOAD = False  # only after you're sure about every subdomain",
+      },
+      {
+        type: 'p',
+        text: "HSTS is hard to undo, because browsers remember it. That's why I don't jump straight to a year or to preload.",
+      },
+      {
+        type: 'h2',
+        text: '7. Keep the other security headers on',
+      },
+      {
+        type: 'p',
+        text: 'Recent Django versions already ship sensible defaults: `X_FRAME_OPTIONS = "DENY"` against clickjacking, `SECURE_CONTENT_TYPE_NOSNIFF = True` and `SECURE_REFERRER_POLICY = "same-origin"`. These only work if `SecurityMiddleware` and `XFrameOptionsMiddleware` are in `MIDDLEWARE`. I check that nobody removed them while debugging.',
+      },
+      {
+        type: 'h2',
+        text: '8. Protect the admin',
+      },
+      {
+        type: 'p',
+        text: 'The Django admin is powerful, which makes it a target. My habits:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Move it off the default path, for example `path("manage-portal/", admin.site.urls)`. This doesn\'t replace real security, but it cuts down automated noise.',
+          "Give staff accounts strong, unique passwords and only the permissions they need. A teacher on a school portal doesn't need superuser access.",
+          'Consider rate limiting login attempts, with a package such as `django-axes` or at the proxy.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: "9. Don't undo Django's built-in protections",
+      },
+      {
+        type: 'p',
+        text: 'Most injection and XSS bugs I see in Django code come from stepping around the framework:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Use the ORM. If you need raw SQL, pass parameters instead of building the query with f-strings: `Model.objects.raw("SELECT ... WHERE id = %s", [user_id])`.',
+          'Be careful with `|safe` and `mark_safe`. Anything a user typed should stay escaped.',
+          "Don't add `@csrf_exempt` to silence an error. Fix the form or the request instead.",
+          'Validate uploads: limit size and file type, and never serve user uploads from a path where they could run as code.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: '10. Treat payment callbacks as untrusted',
+      },
+      {
+        type: 'p',
+        text: "On projects that take M-Pesa payments through Safaricom's Daraja API, the callback URL is a public endpoint. Anyone who finds it can send a request that looks like a payment confirmation. So I treat callback data as a claim, not a fact:",
+      },
+      {
+        type: 'ul',
+        items: [
+          'Match the callback to a payment request you actually started, using the IDs from your original request.',
+          'Check that the amount and account reference match what you expected.',
+          'Before releasing a booking or anything of value, confirm the payment through Daraja itself, for example with a transaction status query.',
+          "Make the handler idempotent, so the same callback arriving twice doesn't confirm an order twice.",
+          'Log what arrives, but never log full credentials or tokens.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: '11. Keep dependencies current',
+      },
+      {
+        type: 'p',
+        text: "An old Django or library version can carry known vulnerabilities. I pin versions in `requirements.txt`, run `pip-audit` to check them against known advisories and follow Django's security releases. Enabling Dependabot alerts on GitHub helps too.",
+      },
+      {
+        type: 'h2',
+        text: '12. Backups and logs',
+      },
+      {
+        type: 'p',
+        text: "Security also means recovering when something goes wrong. Back up the database regularly, test that a backup actually restores, and keep error logs somewhere you'll look at them. An error you never see is a problem you never fix.",
+      },
+      {
+        type: 'h2',
+        text: 'The short version',
+      },
+      {
+        type: 'p',
+        text: 'Before every Django deploy, I make sure that:',
+      },
+      {
+        type: 'ol',
+        items: [
+          '`check --deploy` is clean or every warning is understood.',
+          '`DEBUG` is off and `SECRET_KEY` comes from the environment.',
+          '`ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` list real domains.',
+          'HTTPS, secure cookies and HSTS are on.',
+          'The admin is locked down.',
+          'Payment callbacks are verified, not trusted.',
+          'Dependencies are audited and backups are tested.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'It takes less than an hour, and it closes most of the doors attackers try first. If you build with Django for schools, shops or M-Pesa-powered services here in Kenya, make this list part of your release routine.',
+      },
+    ],
+  },
+  {
     slug: 'leaked-secrets-github-repos',
     title: 'I leaked secrets in my own GitHub repos. Here’s how I cleaned them up',
     description:

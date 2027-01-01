@@ -6,6 +6,13 @@
     <description>Notes by Paul Nyariki, also known as Paul Osamo, on Android, web development, and practical cybersecurity.</description>
     <language>en-ke</language>
     <item>
+      <title>My Django production security checklist before every deploy</title>
+      <link>https://paulosamo.vercel.app/blog/django-production-security-checklist/</link>
+      <guid>https://paulosamo.vercel.app/blog/django-production-security-checklist/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0300</pubDate>
+      <description>The Django settings, checks and habits I go through before a project goes live: DEBUG, SECRET_KEY, ALLOWED_HOSTS, HTTPS, cookies, HSTS, the admin, dependencies and M-Pesa callbacks.</description>
+    </item>
+    <item>
       <title>I leaked secrets in my own GitHub repos. Here’s how I cleaned them up</title>
       <link>https://paulosamo.vercel.app/blog/leaked-secrets-github-repos/</link>
       <guid>https://paulosamo.vercel.app/blog/leaked-secrets-github-repos/</guid>

@@ -55,15 +55,45 @@ export function BlogIndex() {
   )
 }
 
+function Inline({ text }) {
+  const parts = String(text).split(/(`[^`]+`)/g)
+  return parts.map((part, index) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+      return <code key={index}>{part.slice(1, -1)}</code>
+    }
+    return part
+  })
+}
+
 function Block({ block }) {
   if (block.type === 'h2') return <h2>{block.text}</h2>
+  if (block.type === 'pre') {
+    return (
+      <pre>
+        <code>{block.text}</code>
+      </pre>
+    )
+  }
   if (block.type === 'ul') {
     return (
       <ul>
         {block.items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <Inline text={item} />
+          </li>
         ))}
       </ul>
+    )
+  }
+  if (block.type === 'ol') {
+    return (
+      <ol>
+        {block.items.map((item) => (
+          <li key={item}>
+            <Inline text={item} />
+          </li>
+        ))}
+      </ol>
     )
   }
   if (block.type === 'links') {
@@ -80,7 +110,11 @@ function Block({ block }) {
       </p>
     )
   }
-  return <p>{block.text}</p>
+  return (
+    <p>
+      <Inline text={block.text} />
+    </p>
+  )
 }
 
 export function BlogPost({ post }) {

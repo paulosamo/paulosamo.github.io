@@ -131,7 +131,7 @@ function rssXml() {
       <title>${escapeHtml(post.title)}</title>
       <link>${url}</link>
       <guid>${url}</guid>
-      <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
+      <pubDate>${post.pubDate || new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${escapeHtml(post.description)}</description>
     </item>`
     })
